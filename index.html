@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRYPTOCLASSIC – Classical Cryptography Web Application</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="banner">
+  <button id="menu" aria-label="Buka menu">☰</button>
+  <svg width="52" height="56" viewBox="0 0 52 56" aria-hidden="true"><path d="M26 3 49 11v17c0 13-10 21-23 25C13 49 3 41 3 28V11z" fill="none" stroke="#fff" stroke-width="4"/><rect x="17" y="26" width="18" height="14" rx="2" fill="#fff"/><path d="M20 26v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <div><b>CRYPTOCLASSIC</b><span>Aplikasi Kriptografi Klasik: Enkripsi dan Dekripsi dengan Algoritma Klasik</span></div>
+</header>
+<div id="body">
+<aside id="side">
+  <nav id="nav"></nav>
+  <svg class="art" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="#2f8cff" stroke-width="3"><path d="M50 72V55a30 30 0 0 1 60 0v17" stroke-width="10"/><path d="M40 90H15V60M40 110H10M40 130H22v20M120 90h25V60M120 110h30M120 130h18v20M80 25V5"/></g><rect x="40" y="70" width="80" height="70" rx="10" fill="#1d6ff2"/><circle cx="80" cy="98" r="10" fill="#0b2149"/><path d="M75 102h10l3 22H72z" fill="#0b2149"/></svg>
+</aside>
+<div id="shell">
+  <main>
+    <div id="tabs"></div>
+    <div class="phead"><h1 id="title"></h1><p id="desc"></p></div>
+    <section id="v-dashboard" class="view">
+      <div class="card hero">
+        <h2>CRYPTOCLASSIC</h2>
+        <p>Implementasi Enkripsi dan Dekripsi Algoritma Kriptografi Klasik</p>
+      </div>
+      <div class="stats">
+        <div class="card"><b>6</b> algoritma</div>
+        <div class="card"><b>2</b> operasi: enkripsi dan dekripsi</div>
+        <div class="card"><b>2</b> sumber pesan: ketik atau file</div>
+      </div>
+      <div id="cards" class="grid"></div>
+      <div class="card"><h3>Cara menggunakan</h3>
+        <ol><li>Pilih algoritma.</li><li>Ketik pesan atau unggah file.</li><li>Masukkan kunci.</li><li>Pilih mode Enkripsi atau Dekripsi, lalu tekan Proses.</li><li>Salin atau unduh hasilnya.</li></ol>
+      </div>
+    </section>
+
+    <section id="v-work" class="view">
+      <div class="card row"><b>Mode proses:</b>
+        <label><input type="radio" name="mode" id="menc" checked> Enkripsi</label>
+        <label><input type="radio" name="mode" id="mdec"> Dekripsi</label>
+      </div>
+      <div class="card">
+        <h3>Pesan</h3>
+        <textarea id="text" rows="6" placeholder="Ketik atau tempel plaintext / ciphertext"></textarea>
+        <label id="fmtBox">Format input ketikan
+          <select id="fmt"><option value="text">Teks</option><option value="hex">Hexadecimal</option></select>
+        </label>
+        <div class="row">
+          <label class="btn ghost">Pilih file<input type="file" id="file" hidden></label>
+          <span id="fileInfo">Belum ada file</span>
+          <button class="ghost" id="removeFile" hidden>Hapus file</button>
+        </div>
+      </div>
+      <div class="card"><h3>Kunci</h3><div id="keys"></div></div>
+      <div class="row">
+        <button id="run">Proses</button>
+        <button class="ghost" id="clear">Clear</button>
+        <button class="ghost" id="reset">Reset</button>
+      </div>
+      <p id="msg" role="alert"></p>
+      <div class="card" id="result" hidden>
+        <h3>Hasil proses</h3>
+        <pre id="sum"></pre>
+        <p id="meta"></p>
+        <div id="extra"></div>
+        <h4>Input awal</h4><pre id="rIn"></pre>
+        <label id="viewBox">Tampilan hasil
+          <select id="view"><option value="hex">Hexadecimal</option><option value="text">Teks</option></select>
+        </label>
+        <h4 id="outLabel"></h4><pre id="rOut"></pre>
+        <div id="verifyBox"><h4>Verifikasi: hasil dekripsi ciphertext</h4><pre id="rVer"></pre></div>
+        <div class="row">
+          <button id="copy">Copy Result</button>
+          <button id="download">Download Result</button>
+          <button class="ghost" id="reuse">Pakai hasil sebagai input</button>
+        </div>
+      </div>
+      <div class="card table"><h3>Riwayat proses</h3><div class="scroll"><table><thead><tr><th>No</th><th>Algoritma</th><th>Mode</th><th>Kunci</th><th>Input</th><th>Output</th><th>Tanggal</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+      <details class="card" open><summary>Penjelasan algoritma</summary><dl id="info"></dl></details>
+    </section>
+
+    <section id="v-history" class="view">
+      <div class="card">
+        <button class="ghost" id="wipe">Hapus riwayat</button>
+        <div class="scroll"><table><thead><tr><th>No</th><th>Algoritma</th><th>Mode</th><th>Kunci</th><th>Input</th><th>Output</th><th>Tanggal</th></tr></thead><tbody id="hist"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="v-about" class="view">
+      <div class="card"><h3>Tentang aplikasi</h3>
+        <p>CRYPTOCLASSIC adalah proyek akhir mata kuliah Kriptografi, Program Studi Informatika. Dibuat dengan HTML, CSS, dan JavaScript murni.</p>
+        <p>Cipher klasik hanya untuk pembelajaran dan tidak aman untuk melindungi data sungguhan.</p>
+      </div>
+    </section>
+  </main>
+  <footer><b>CRYPTOCLASSIC</b><br>Classical Cryptography Web Application<br>Project Akhir Mata Kuliah Kriptografi</footer>
+</div>
+</div>
+<script src="js/vigenere.js"></script>
+<script src="js/autokey.js"></script>
+<script src="js/extended-vigenere.js"></script>
+<script src="js/playfair.js"></script>
+<script src="js/affine.js"></script>
+<script src="js/hill.js"></script>
+<script src="js/history.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
